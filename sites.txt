@@ -1,0 +1,9 @@
+# Une cible par ligne
+example.com
+badssl.com
+expired.badssl.com
+self-signed.badssl.com
+wrong.host.badssl.com
+http.badssl.com
+https://tls-v1-0.badssl.com:1010
+https://tls-v1-1.badssl.com:1011

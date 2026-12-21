@@ -1,0 +1,56 @@
+﻿date;site;note;lettre;normalisée;contrôle;gravité;points perdus;constat;recommandation
+2026-12-21T10:08:31+01:00;example.com;40;E;True;HSTS;haute;8;Absent : un attaquant peut forcer le HTTP.;"Ajouter Strict-Transport-Security: max-age=31536000; includeSubDomains"
+2026-12-21T10:08:31+01:00;example.com;40;E;True;CSP;haute;10;Absente : risque accru de XSS.;Définir une CSP, par exemple default-src 'self'.
+2026-12-21T10:08:31+01:00;example.com;40;E;True;X-Content-Type-Options;moyenne;4;nosniff absent : détection MIME possible.;Ajouter X-Content-Type-Options: nosniff
+2026-12-21T10:08:31+01:00;example.com;40;E;True;Anti-clickjacking;moyenne;5;Pas de protection efficace contre l'inclusion en frame.;Ajouter X-Frame-Options: DENY ou frame-ancestors 'none'.
+2026-12-21T10:08:31+01:00;example.com;40;E;True;Referrer-Policy;faible;4;Absent.;Utiliser Referrer-Policy: strict-origin-when-cross-origin
+2026-12-21T10:08:31+01:00;example.com;40;E;True;Permissions-Policy;faible;4;Absent.;Ajouter Permissions-Policy: camera=(), microphone=(), geolocation=()
+2026-12-21T10:08:31+01:00;example.com;40;E;True;Version TLS;haute;3.0;Versions obsolètes acceptées : TLS 1.0, TLS 1.1;N'autoriser que TLS 1.2 et TLS 1.3.
+2026-12-21T10:08:31+01:00;example.com;40;E;True;HTTP vers HTTPS;haute;10;Pas de redirection valable vers HTTPS (ou port 80 inaccessible).;Rediriger directement en 301 vers https:// sur le même domaine.
+2026-12-21T10:08:31+01:00;badssl.com;49;E;True;HSTS;haute;8;Absent : un attaquant peut forcer le HTTP.;"Ajouter Strict-Transport-Security: max-age=31536000; includeSubDomains"
+2026-12-21T10:08:31+01:00;badssl.com;49;E;True;CSP;haute;10;Absente : risque accru de XSS.;Définir une CSP, par exemple default-src 'self'.
+2026-12-21T10:08:31+01:00;badssl.com;49;E;True;X-Content-Type-Options;moyenne;4;nosniff absent : détection MIME possible.;Ajouter X-Content-Type-Options: nosniff
+2026-12-21T10:08:31+01:00;badssl.com;49;E;True;Anti-clickjacking;moyenne;5;Pas de protection efficace contre l'inclusion en frame.;Ajouter X-Frame-Options: DENY ou frame-ancestors 'none'.
+2026-12-21T10:08:31+01:00;badssl.com;49;E;True;Referrer-Policy;faible;4;Absent.;Utiliser Referrer-Policy: strict-origin-when-cross-origin
+2026-12-21T10:08:31+01:00;badssl.com;49;E;True;Permissions-Policy;faible;4;Absent.;Ajouter Permissions-Policy: camera=(), microphone=(), geolocation=()
+2026-12-21T10:08:31+01:00;badssl.com;49;E;True;Server;moyenne;3.0;Version révélée : nginx/1.10.3 (Ubuntu);Masquer la version (server_tokens off, ServerTokens Prod).
+2026-12-21T10:08:31+01:00;badssl.com;49;E;True;Version TLS;haute;3.0;Versions obsolètes acceptées : TLS 1.0, TLS 1.1;N'autoriser que TLS 1.2 et TLS 1.3.
+2026-12-21T10:08:31+01:00;expired.badssl.com;;;False;;;;site injoignable (ReadTimeout);
+2026-12-21T10:08:31+01:00;self-signed.badssl.com;43;E;True;HSTS;haute;8;Absent : un attaquant peut forcer le HTTP.;"Ajouter Strict-Transport-Security: max-age=31536000; includeSubDomains"
+2026-12-21T10:08:31+01:00;self-signed.badssl.com;43;E;True;CSP;haute;10;Absente : risque accru de XSS.;Définir une CSP, par exemple default-src 'self'.
+2026-12-21T10:08:31+01:00;self-signed.badssl.com;43;E;True;X-Content-Type-Options;moyenne;4;nosniff absent : détection MIME possible.;Ajouter X-Content-Type-Options: nosniff
+2026-12-21T10:08:31+01:00;self-signed.badssl.com;43;E;True;Anti-clickjacking;moyenne;5;Pas de protection efficace contre l'inclusion en frame.;Ajouter X-Frame-Options: DENY ou frame-ancestors 'none'.
+2026-12-21T10:08:31+01:00;self-signed.badssl.com;43;E;True;Referrer-Policy;faible;4;Absent.;Utiliser Referrer-Policy: strict-origin-when-cross-origin
+2026-12-21T10:08:31+01:00;self-signed.badssl.com;43;E;True;Permissions-Policy;faible;4;Absent.;Ajouter Permissions-Policy: camera=(), microphone=(), geolocation=()
+2026-12-21T10:08:31+01:00;self-signed.badssl.com;43;E;True;Server;moyenne;3.0;Version révélée : nginx/1.10.3 (Ubuntu);Masquer la version (server_tokens off, ServerTokens Prod).
+2026-12-21T10:08:31+01:00;self-signed.badssl.com;43;E;True;Chaîne de confiance;haute;5;certificat auto-signé;Utiliser une autorité reconnue et envoyer la chaîne complète.
+2026-12-21T10:08:31+01:00;self-signed.badssl.com;43;E;True;Version TLS;haute;3.0;Versions obsolètes acceptées : TLS 1.0, TLS 1.1;N'autoriser que TLS 1.2 et TLS 1.3.
+2026-12-21T10:08:31+01:00;wrong.host.badssl.com;41;E;True;HSTS;haute;8;Absent : un attaquant peut forcer le HTTP.;"Ajouter Strict-Transport-Security: max-age=31536000; includeSubDomains"
+2026-12-21T10:08:31+01:00;wrong.host.badssl.com;41;E;True;CSP;haute;10;Absente : risque accru de XSS.;Définir une CSP, par exemple default-src 'self'.
+2026-12-21T10:08:31+01:00;wrong.host.badssl.com;41;E;True;X-Content-Type-Options;moyenne;4;nosniff absent : détection MIME possible.;Ajouter X-Content-Type-Options: nosniff
+2026-12-21T10:08:31+01:00;wrong.host.badssl.com;41;E;True;Anti-clickjacking;moyenne;5;Pas de protection efficace contre l'inclusion en frame.;Ajouter X-Frame-Options: DENY ou frame-ancestors 'none'.
+2026-12-21T10:08:31+01:00;wrong.host.badssl.com;41;E;True;Referrer-Policy;faible;4;Absent.;Utiliser Referrer-Policy: strict-origin-when-cross-origin
+2026-12-21T10:08:31+01:00;wrong.host.badssl.com;41;E;True;Permissions-Policy;faible;4;Absent.;Ajouter Permissions-Policy: camera=(), microphone=(), geolocation=()
+2026-12-21T10:08:31+01:00;wrong.host.badssl.com;41;E;True;Server;moyenne;3.0;Version révélée : nginx/1.10.3 (Ubuntu);Masquer la version (server_tokens off, ServerTokens Prod).
+2026-12-21T10:08:31+01:00;wrong.host.badssl.com;41;E;True;Nom;haute;6;Le certificat ne correspond pas au site.;Émettre un certificat dont le SAN contient ce nom.
+2026-12-21T10:08:31+01:00;wrong.host.badssl.com;41;E;True;Version TLS;haute;3.0;Versions obsolètes acceptées : TLS 1.0, TLS 1.1;N'autoriser que TLS 1.2 et TLS 1.3.
+2026-12-21T10:08:31+01:00;http.badssl.com;;;False;;;;site injoignable (ConnectTimeout);
+2026-12-21T10:08:31+01:00;https://tls-v1-0.badssl.com:1010;45;E;True;HSTS;haute;8;Absent : un attaquant peut forcer le HTTP.;"Ajouter Strict-Transport-Security: max-age=31536000; includeSubDomains"
+2026-12-21T10:08:31+01:00;https://tls-v1-0.badssl.com:1010;45;E;True;CSP;haute;10;Absente : risque accru de XSS.;Définir une CSP, par exemple default-src 'self'.
+2026-12-21T10:08:31+01:00;https://tls-v1-0.badssl.com:1010;45;E;True;X-Content-Type-Options;moyenne;4;nosniff absent : détection MIME possible.;Ajouter X-Content-Type-Options: nosniff
+2026-12-21T10:08:31+01:00;https://tls-v1-0.badssl.com:1010;45;E;True;Anti-clickjacking;moyenne;5;Pas de protection efficace contre l'inclusion en frame.;Ajouter X-Frame-Options: DENY ou frame-ancestors 'none'.
+2026-12-21T10:08:31+01:00;https://tls-v1-0.badssl.com:1010;45;E;True;Referrer-Policy;faible;4;Absent.;Utiliser Referrer-Policy: strict-origin-when-cross-origin
+2026-12-21T10:08:31+01:00;https://tls-v1-0.badssl.com:1010;45;E;True;Permissions-Policy;faible;4;Absent.;Ajouter Permissions-Policy: camera=(), microphone=(), geolocation=()
+2026-12-21T10:08:31+01:00;https://tls-v1-0.badssl.com:1010;45;E;True;Server;moyenne;3.0;Version révélée : nginx/1.10.3 (Ubuntu);Masquer la version (server_tokens off, ServerTokens Prod).
+2026-12-21T10:08:31+01:00;https://tls-v1-0.badssl.com:1010;45;E;True;Version TLS;haute;6;Versions obsolètes acceptées : TLS 1.0;N'autoriser que TLS 1.2 et TLS 1.3.
+2026-12-21T10:08:31+01:00;https://tls-v1-1.badssl.com:1011;45;E;True;HSTS;haute;8;Absent : un attaquant peut forcer le HTTP.;"Ajouter Strict-Transport-Security: max-age=31536000; includeSubDomains"
+2026-12-21T10:08:31+01:00;https://tls-v1-1.badssl.com:1011;45;E;True;CSP;haute;10;Absente : risque accru de XSS.;Définir une CSP, par exemple default-src 'self'.
+2026-12-21T10:08:31+01:00;https://tls-v1-1.badssl.com:1011;45;E;True;X-Content-Type-Options;moyenne;4;nosniff absent : détection MIME possible.;Ajouter X-Content-Type-Options: nosniff
+2026-12-21T10:08:31+01:00;https://tls-v1-1.badssl.com:1011;45;E;True;Anti-clickjacking;moyenne;5;Pas de protection efficace contre l'inclusion en frame.;Ajouter X-Frame-Options: DENY ou frame-ancestors 'none'.
+2026-12-21T10:08:31+01:00;https://tls-v1-1.badssl.com:1011;45;E;True;Referrer-Policy;faible;4;Absent.;Utiliser Referrer-Policy: strict-origin-when-cross-origin
+2026-12-21T10:08:31+01:00;https://tls-v1-1.badssl.com:1011;45;E;True;Permissions-Policy;faible;4;Absent.;Ajouter Permissions-Policy: camera=(), microphone=(), geolocation=()
+2026-12-21T10:08:31+01:00;https://tls-v1-1.badssl.com:1011;45;E;True;Server;moyenne;3.0;Version révélée : nginx/1.10.3 (Ubuntu);Masquer la version (server_tokens off, ServerTokens Prod).
+2026-12-21T10:08:31+01:00;https://tls-v1-1.badssl.com:1011;45;E;True;Version TLS;haute;6;Versions obsolètes acceptées : TLS 1.1;N'autoriser que TLS 1.2 et TLS 1.3.
+LIMITES;Python 3.11.3 - OpenSSL 1.1.1t  7 Feb 2023
+LIMITES;Versions testables sur ce poste : TLS 1.0, TLS 1.1, TLS 1.2, TLS 1.3
+LIMITES;TLS 1.2 et TLS 1.3 restent toujours vérifiables. « Non testable ici » ne signifie pas que le serveur refuse la version et ne change pas la note.

@@ -1,0 +1,13 @@
+{
+  "weights": {"headers": 40, "cert_tls": 30, "cookies": 20, "redirect": 10},
+  "grades": {"A": 90, "B": 80, "C": 65, "D": 50, "E": 30},
+  "caps": {"invalid_cert": "E", "no_https": "E"},
+  "not_applicable": ["cookies"],
+  "headers": {"hsts": 8, "csp": 10, "xcto": 4, "frame": 5, "referrer": 4, "permissions": 4, "leak": 5},
+  "cert_tls": {"expiry": 8, "name": 6, "chain": 5, "crypto": 5, "version": 6},
+  "redirect": {"permanent": 10, "temporary": 6, "indirect": 3},
+  "cookie_shares": {"secure": 0.4, "httponly": 0.3, "samesite": 0.3},
+  "session_weight": 2,
+  "hsts_min_age": 15552000,
+  "expiry_warning_days": 30
+}

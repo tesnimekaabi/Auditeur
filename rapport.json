@@ -1,0 +1,757 @@
+{
+  "date": "2026-12-21T10:08:31+01:00",
+  "limites": {
+    "python": "3.11.3",
+    "openssl": "OpenSSL 1.1.1t  7 Feb 2023",
+    "testables": [
+      "TLS 1.0",
+      "TLS 1.1",
+      "TLS 1.2",
+      "TLS 1.3"
+    ]
+  },
+  "sites": [
+    {
+      "target": "example.com",
+      "evaluated": true,
+      "score": 40,
+      "grade": "E",
+      "normalized": true,
+      "cap_reason": "",
+      "error": "",
+      "categories": {
+        "headers": [
+          5.0,
+          40
+        ],
+        "cert_tls": [
+          27.0,
+          30
+        ],
+        "cookies": null,
+        "redirect": [
+          0.0,
+          10
+        ]
+      },
+      "findings": [
+        {
+          "category": "headers",
+          "control": "HSTS",
+          "message": "Absent : un attaquant peut forcer le HTTP.",
+          "lost": 8,
+          "severity": "haute",
+          "recommendation": "Ajouter Strict-Transport-Security: max-age=31536000; includeSubDomains"
+        },
+        {
+          "category": "headers",
+          "control": "CSP",
+          "message": "Absente : risque accru de XSS.",
+          "lost": 10,
+          "severity": "haute",
+          "recommendation": "Définir une CSP, par exemple default-src 'self'."
+        },
+        {
+          "category": "headers",
+          "control": "X-Content-Type-Options",
+          "message": "nosniff absent : détection MIME possible.",
+          "lost": 4,
+          "severity": "moyenne",
+          "recommendation": "Ajouter X-Content-Type-Options: nosniff"
+        },
+        {
+          "category": "headers",
+          "control": "Anti-clickjacking",
+          "message": "Pas de protection efficace contre l'inclusion en frame.",
+          "lost": 5,
+          "severity": "moyenne",
+          "recommendation": "Ajouter X-Frame-Options: DENY ou frame-ancestors 'none'."
+        },
+        {
+          "category": "headers",
+          "control": "Referrer-Policy",
+          "message": "Absent.",
+          "lost": 4,
+          "severity": "faible",
+          "recommendation": "Utiliser Referrer-Policy: strict-origin-when-cross-origin"
+        },
+        {
+          "category": "headers",
+          "control": "Permissions-Policy",
+          "message": "Absent.",
+          "lost": 4,
+          "severity": "faible",
+          "recommendation": "Ajouter Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "category": "cert_tls",
+          "control": "Version TLS",
+          "message": "Versions obsolètes acceptées : TLS 1.0, TLS 1.1",
+          "lost": 3.0,
+          "severity": "haute",
+          "recommendation": "N'autoriser que TLS 1.2 et TLS 1.3."
+        },
+        {
+          "category": "redirect",
+          "control": "HTTP vers HTTPS",
+          "message": "Pas de redirection valable vers HTTPS (ou port 80 inaccessible).",
+          "lost": 10,
+          "severity": "haute",
+          "recommendation": "Rediriger directement en 301 vers https:// sur le même domaine."
+        }
+      ],
+      "notes": [],
+      "certificate": {
+        "sujet": "CN=example.com",
+        "emetteur": "CN=Cloudflare TLS Issuing ECC CA 3,O=SSL Corporation,C=US",
+        "expire_le": "2027-02-22",
+        "jours_restants": 63,
+        "pas_encore_valide": false,
+        "expire": false,
+        "auto_signe": false,
+        "nom_ok": true,
+        "cle": "EC 256",
+        "cle_ok": true,
+        "signature": "sha256",
+        "signature_ok": true
+      },
+      "tls_versions": {
+        "SSLv3": "non testable ici",
+        "TLS 1.0": "acceptée",
+        "TLS 1.1": "acceptée",
+        "TLS 1.2": "acceptée",
+        "TLS 1.3": "acceptée"
+      },
+      "cipher": "TLS_AES_256_GCM_SHA384"
+    },
+    {
+      "target": "badssl.com",
+      "evaluated": true,
+      "score": 49,
+      "grade": "E",
+      "normalized": true,
+      "cap_reason": "",
+      "error": "",
+      "categories": {
+        "headers": [
+          2.0,
+          40
+        ],
+        "cert_tls": [
+          27.0,
+          30
+        ],
+        "cookies": null,
+        "redirect": [
+          10.0,
+          10
+        ]
+      },
+      "findings": [
+        {
+          "category": "headers",
+          "control": "HSTS",
+          "message": "Absent : un attaquant peut forcer le HTTP.",
+          "lost": 8,
+          "severity": "haute",
+          "recommendation": "Ajouter Strict-Transport-Security: max-age=31536000; includeSubDomains"
+        },
+        {
+          "category": "headers",
+          "control": "CSP",
+          "message": "Absente : risque accru de XSS.",
+          "lost": 10,
+          "severity": "haute",
+          "recommendation": "Définir une CSP, par exemple default-src 'self'."
+        },
+        {
+          "category": "headers",
+          "control": "X-Content-Type-Options",
+          "message": "nosniff absent : détection MIME possible.",
+          "lost": 4,
+          "severity": "moyenne",
+          "recommendation": "Ajouter X-Content-Type-Options: nosniff"
+        },
+        {
+          "category": "headers",
+          "control": "Anti-clickjacking",
+          "message": "Pas de protection efficace contre l'inclusion en frame.",
+          "lost": 5,
+          "severity": "moyenne",
+          "recommendation": "Ajouter X-Frame-Options: DENY ou frame-ancestors 'none'."
+        },
+        {
+          "category": "headers",
+          "control": "Referrer-Policy",
+          "message": "Absent.",
+          "lost": 4,
+          "severity": "faible",
+          "recommendation": "Utiliser Referrer-Policy: strict-origin-when-cross-origin"
+        },
+        {
+          "category": "headers",
+          "control": "Permissions-Policy",
+          "message": "Absent.",
+          "lost": 4,
+          "severity": "faible",
+          "recommendation": "Ajouter Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "category": "headers",
+          "control": "Server",
+          "message": "Version révélée : nginx/1.10.3 (Ubuntu)",
+          "lost": 3.0,
+          "severity": "moyenne",
+          "recommendation": "Masquer la version (server_tokens off, ServerTokens Prod)."
+        },
+        {
+          "category": "cert_tls",
+          "control": "Version TLS",
+          "message": "Versions obsolètes acceptées : TLS 1.0, TLS 1.1",
+          "lost": 3.0,
+          "severity": "haute",
+          "recommendation": "N'autoriser que TLS 1.2 et TLS 1.3."
+        }
+      ],
+      "notes": [],
+      "certificate": {
+        "sujet": "CN=*.badssl.com",
+        "emetteur": "CN=YR2,O=Let's Encrypt,C=US",
+        "expire_le": "2027-03-01",
+        "jours_restants": 70,
+        "pas_encore_valide": false,
+        "expire": false,
+        "auto_signe": false,
+        "nom_ok": true,
+        "cle": "RSA 2048",
+        "cle_ok": true,
+        "signature": "sha256",
+        "signature_ok": true
+      },
+      "tls_versions": {
+        "SSLv3": "non testable ici",
+        "TLS 1.0": "acceptée",
+        "TLS 1.1": "acceptée",
+        "TLS 1.2": "acceptée",
+        "TLS 1.3": "refusée par le serveur"
+      },
+      "cipher": "ECDHE-RSA-AES128-GCM-SHA256"
+    },
+    {
+      "target": "expired.badssl.com",
+      "evaluated": false,
+      "score": null,
+      "grade": null,
+      "normalized": false,
+      "cap_reason": "",
+      "error": "site injoignable (ReadTimeout)",
+      "categories": {},
+      "findings": [],
+      "notes": [
+        "Problème réseau (pas de réponse) pour TLS 1.3 : relancer avec --timeout 20 --workers 2."
+      ],
+      "certificate": {},
+      "tls_versions": {
+        "SSLv3": "non testable ici",
+        "TLS 1.0": "acceptée",
+        "TLS 1.1": "acceptée",
+        "TLS 1.2": "acceptée",
+        "TLS 1.3": "non testable ici"
+      },
+      "cipher": ""
+    },
+    {
+      "target": "self-signed.badssl.com",
+      "evaluated": true,
+      "score": 43,
+      "grade": "E",
+      "normalized": true,
+      "cap_reason": "",
+      "error": "",
+      "categories": {
+        "headers": [
+          2.0,
+          40
+        ],
+        "cert_tls": [
+          22.0,
+          30
+        ],
+        "cookies": null,
+        "redirect": [
+          10.0,
+          10
+        ]
+      },
+      "findings": [
+        {
+          "category": "headers",
+          "control": "HSTS",
+          "message": "Absent : un attaquant peut forcer le HTTP.",
+          "lost": 8,
+          "severity": "haute",
+          "recommendation": "Ajouter Strict-Transport-Security: max-age=31536000; includeSubDomains"
+        },
+        {
+          "category": "headers",
+          "control": "CSP",
+          "message": "Absente : risque accru de XSS.",
+          "lost": 10,
+          "severity": "haute",
+          "recommendation": "Définir une CSP, par exemple default-src 'self'."
+        },
+        {
+          "category": "headers",
+          "control": "X-Content-Type-Options",
+          "message": "nosniff absent : détection MIME possible.",
+          "lost": 4,
+          "severity": "moyenne",
+          "recommendation": "Ajouter X-Content-Type-Options: nosniff"
+        },
+        {
+          "category": "headers",
+          "control": "Anti-clickjacking",
+          "message": "Pas de protection efficace contre l'inclusion en frame.",
+          "lost": 5,
+          "severity": "moyenne",
+          "recommendation": "Ajouter X-Frame-Options: DENY ou frame-ancestors 'none'."
+        },
+        {
+          "category": "headers",
+          "control": "Referrer-Policy",
+          "message": "Absent.",
+          "lost": 4,
+          "severity": "faible",
+          "recommendation": "Utiliser Referrer-Policy: strict-origin-when-cross-origin"
+        },
+        {
+          "category": "headers",
+          "control": "Permissions-Policy",
+          "message": "Absent.",
+          "lost": 4,
+          "severity": "faible",
+          "recommendation": "Ajouter Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "category": "headers",
+          "control": "Server",
+          "message": "Version révélée : nginx/1.10.3 (Ubuntu)",
+          "lost": 3.0,
+          "severity": "moyenne",
+          "recommendation": "Masquer la version (server_tokens off, ServerTokens Prod)."
+        },
+        {
+          "category": "cert_tls",
+          "control": "Chaîne de confiance",
+          "message": "certificat auto-signé",
+          "lost": 5,
+          "severity": "haute",
+          "recommendation": "Utiliser une autorité reconnue et envoyer la chaîne complète."
+        },
+        {
+          "category": "cert_tls",
+          "control": "Version TLS",
+          "message": "Versions obsolètes acceptées : TLS 1.0, TLS 1.1",
+          "lost": 3.0,
+          "severity": "haute",
+          "recommendation": "N'autoriser que TLS 1.2 et TLS 1.3."
+        }
+      ],
+      "notes": [
+        "Certificat rejeté : en-têtes lus sans vérification."
+      ],
+      "certificate": {
+        "sujet": "CN=*.badssl.com,O=BadSSL,L=San Francisco,ST=California,C=US",
+        "emetteur": "CN=*.badssl.com,O=BadSSL,L=San Francisco,ST=California,C=US",
+        "expire_le": "2028-12-14",
+        "jours_restants": 724,
+        "pas_encore_valide": false,
+        "expire": false,
+        "auto_signe": true,
+        "nom_ok": true,
+        "cle": "RSA 2048",
+        "cle_ok": true,
+        "signature": "sha256",
+        "signature_ok": true
+      },
+      "tls_versions": {
+        "SSLv3": "non testable ici",
+        "TLS 1.0": "acceptée",
+        "TLS 1.1": "acceptée",
+        "TLS 1.2": "acceptée",
+        "TLS 1.3": "refusée par le serveur"
+      },
+      "cipher": "ECDHE-RSA-AES128-GCM-SHA256"
+    },
+    {
+      "target": "wrong.host.badssl.com",
+      "evaluated": true,
+      "score": 41,
+      "grade": "E",
+      "normalized": true,
+      "cap_reason": "",
+      "error": "",
+      "categories": {
+        "headers": [
+          2.0,
+          40
+        ],
+        "cert_tls": [
+          21.0,
+          30
+        ],
+        "cookies": null,
+        "redirect": [
+          10.0,
+          10
+        ]
+      },
+      "findings": [
+        {
+          "category": "headers",
+          "control": "HSTS",
+          "message": "Absent : un attaquant peut forcer le HTTP.",
+          "lost": 8,
+          "severity": "haute",
+          "recommendation": "Ajouter Strict-Transport-Security: max-age=31536000; includeSubDomains"
+        },
+        {
+          "category": "headers",
+          "control": "CSP",
+          "message": "Absente : risque accru de XSS.",
+          "lost": 10,
+          "severity": "haute",
+          "recommendation": "Définir une CSP, par exemple default-src 'self'."
+        },
+        {
+          "category": "headers",
+          "control": "X-Content-Type-Options",
+          "message": "nosniff absent : détection MIME possible.",
+          "lost": 4,
+          "severity": "moyenne",
+          "recommendation": "Ajouter X-Content-Type-Options: nosniff"
+        },
+        {
+          "category": "headers",
+          "control": "Anti-clickjacking",
+          "message": "Pas de protection efficace contre l'inclusion en frame.",
+          "lost": 5,
+          "severity": "moyenne",
+          "recommendation": "Ajouter X-Frame-Options: DENY ou frame-ancestors 'none'."
+        },
+        {
+          "category": "headers",
+          "control": "Referrer-Policy",
+          "message": "Absent.",
+          "lost": 4,
+          "severity": "faible",
+          "recommendation": "Utiliser Referrer-Policy: strict-origin-when-cross-origin"
+        },
+        {
+          "category": "headers",
+          "control": "Permissions-Policy",
+          "message": "Absent.",
+          "lost": 4,
+          "severity": "faible",
+          "recommendation": "Ajouter Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "category": "headers",
+          "control": "Server",
+          "message": "Version révélée : nginx/1.10.3 (Ubuntu)",
+          "lost": 3.0,
+          "severity": "moyenne",
+          "recommendation": "Masquer la version (server_tokens off, ServerTokens Prod)."
+        },
+        {
+          "category": "cert_tls",
+          "control": "Nom",
+          "message": "Le certificat ne correspond pas au site.",
+          "lost": 6,
+          "severity": "haute",
+          "recommendation": "Émettre un certificat dont le SAN contient ce nom."
+        },
+        {
+          "category": "cert_tls",
+          "control": "Version TLS",
+          "message": "Versions obsolètes acceptées : TLS 1.0, TLS 1.1",
+          "lost": 3.0,
+          "severity": "haute",
+          "recommendation": "N'autoriser que TLS 1.2 et TLS 1.3."
+        }
+      ],
+      "notes": [
+        "Certificat rejeté : en-têtes lus sans vérification."
+      ],
+      "certificate": {
+        "sujet": "CN=*.badssl.com",
+        "emetteur": "CN=YR2,O=Let's Encrypt,C=US",
+        "expire_le": "2027-03-01",
+        "jours_restants": 70,
+        "pas_encore_valide": false,
+        "expire": false,
+        "auto_signe": false,
+        "nom_ok": false,
+        "cle": "RSA 2048",
+        "cle_ok": true,
+        "signature": "sha256",
+        "signature_ok": true
+      },
+      "tls_versions": {
+        "SSLv3": "non testable ici",
+        "TLS 1.0": "acceptée",
+        "TLS 1.1": "acceptée",
+        "TLS 1.2": "acceptée",
+        "TLS 1.3": "refusée par le serveur"
+      },
+      "cipher": "ECDHE-RSA-AES128-GCM-SHA256"
+    },
+    {
+      "target": "http.badssl.com",
+      "evaluated": false,
+      "score": null,
+      "grade": null,
+      "normalized": false,
+      "cap_reason": "",
+      "error": "site injoignable (ConnectTimeout)",
+      "categories": {},
+      "findings": [],
+      "notes": [],
+      "certificate": {},
+      "tls_versions": {
+        "SSLv3": "non testable ici",
+        "TLS 1.0": "acceptée",
+        "TLS 1.1": "acceptée",
+        "TLS 1.2": "acceptée",
+        "TLS 1.3": "refusée par le serveur"
+      },
+      "cipher": ""
+    },
+    {
+      "target": "https://tls-v1-0.badssl.com:1010",
+      "evaluated": true,
+      "score": 45,
+      "grade": "E",
+      "normalized": true,
+      "cap_reason": "",
+      "error": "",
+      "categories": {
+        "headers": [
+          2.0,
+          40
+        ],
+        "cert_tls": [
+          24.0,
+          30
+        ],
+        "cookies": null,
+        "redirect": [
+          10.0,
+          10
+        ]
+      },
+      "findings": [
+        {
+          "category": "headers",
+          "control": "HSTS",
+          "message": "Absent : un attaquant peut forcer le HTTP.",
+          "lost": 8,
+          "severity": "haute",
+          "recommendation": "Ajouter Strict-Transport-Security: max-age=31536000; includeSubDomains"
+        },
+        {
+          "category": "headers",
+          "control": "CSP",
+          "message": "Absente : risque accru de XSS.",
+          "lost": 10,
+          "severity": "haute",
+          "recommendation": "Définir une CSP, par exemple default-src 'self'."
+        },
+        {
+          "category": "headers",
+          "control": "X-Content-Type-Options",
+          "message": "nosniff absent : détection MIME possible.",
+          "lost": 4,
+          "severity": "moyenne",
+          "recommendation": "Ajouter X-Content-Type-Options: nosniff"
+        },
+        {
+          "category": "headers",
+          "control": "Anti-clickjacking",
+          "message": "Pas de protection efficace contre l'inclusion en frame.",
+          "lost": 5,
+          "severity": "moyenne",
+          "recommendation": "Ajouter X-Frame-Options: DENY ou frame-ancestors 'none'."
+        },
+        {
+          "category": "headers",
+          "control": "Referrer-Policy",
+          "message": "Absent.",
+          "lost": 4,
+          "severity": "faible",
+          "recommendation": "Utiliser Referrer-Policy: strict-origin-when-cross-origin"
+        },
+        {
+          "category": "headers",
+          "control": "Permissions-Policy",
+          "message": "Absent.",
+          "lost": 4,
+          "severity": "faible",
+          "recommendation": "Ajouter Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "category": "headers",
+          "control": "Server",
+          "message": "Version révélée : nginx/1.10.3 (Ubuntu)",
+          "lost": 3.0,
+          "severity": "moyenne",
+          "recommendation": "Masquer la version (server_tokens off, ServerTokens Prod)."
+        },
+        {
+          "category": "cert_tls",
+          "control": "Version TLS",
+          "message": "Versions obsolètes acceptées : TLS 1.0",
+          "lost": 6,
+          "severity": "haute",
+          "recommendation": "N'autoriser que TLS 1.2 et TLS 1.3."
+        }
+      ],
+      "notes": [],
+      "certificate": {
+        "sujet": "CN=*.badssl.com",
+        "emetteur": "CN=YR2,O=Let's Encrypt,C=US",
+        "expire_le": "2027-03-01",
+        "jours_restants": 70,
+        "pas_encore_valide": false,
+        "expire": false,
+        "auto_signe": false,
+        "nom_ok": true,
+        "cle": "RSA 2048",
+        "cle_ok": true,
+        "signature": "sha256",
+        "signature_ok": true
+      },
+      "tls_versions": {
+        "SSLv3": "non testable ici",
+        "TLS 1.0": "acceptée",
+        "TLS 1.1": "refusée par le serveur",
+        "TLS 1.2": "refusée par le serveur",
+        "TLS 1.3": "refusée par le serveur"
+      },
+      "cipher": "ECDHE-RSA-AES256-SHA"
+    },
+    {
+      "target": "https://tls-v1-1.badssl.com:1011",
+      "evaluated": true,
+      "score": 45,
+      "grade": "E",
+      "normalized": true,
+      "cap_reason": "",
+      "error": "",
+      "categories": {
+        "headers": [
+          2.0,
+          40
+        ],
+        "cert_tls": [
+          24.0,
+          30
+        ],
+        "cookies": null,
+        "redirect": [
+          10.0,
+          10
+        ]
+      },
+      "findings": [
+        {
+          "category": "headers",
+          "control": "HSTS",
+          "message": "Absent : un attaquant peut forcer le HTTP.",
+          "lost": 8,
+          "severity": "haute",
+          "recommendation": "Ajouter Strict-Transport-Security: max-age=31536000; includeSubDomains"
+        },
+        {
+          "category": "headers",
+          "control": "CSP",
+          "message": "Absente : risque accru de XSS.",
+          "lost": 10,
+          "severity": "haute",
+          "recommendation": "Définir une CSP, par exemple default-src 'self'."
+        },
+        {
+          "category": "headers",
+          "control": "X-Content-Type-Options",
+          "message": "nosniff absent : détection MIME possible.",
+          "lost": 4,
+          "severity": "moyenne",
+          "recommendation": "Ajouter X-Content-Type-Options: nosniff"
+        },
+        {
+          "category": "headers",
+          "control": "Anti-clickjacking",
+          "message": "Pas de protection efficace contre l'inclusion en frame.",
+          "lost": 5,
+          "severity": "moyenne",
+          "recommendation": "Ajouter X-Frame-Options: DENY ou frame-ancestors 'none'."
+        },
+        {
+          "category": "headers",
+          "control": "Referrer-Policy",
+          "message": "Absent.",
+          "lost": 4,
+          "severity": "faible",
+          "recommendation": "Utiliser Referrer-Policy: strict-origin-when-cross-origin"
+        },
+        {
+          "category": "headers",
+          "control": "Permissions-Policy",
+          "message": "Absent.",
+          "lost": 4,
+          "severity": "faible",
+          "recommendation": "Ajouter Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "category": "headers",
+          "control": "Server",
+          "message": "Version révélée : nginx/1.10.3 (Ubuntu)",
+          "lost": 3.0,
+          "severity": "moyenne",
+          "recommendation": "Masquer la version (server_tokens off, ServerTokens Prod)."
+        },
+        {
+          "category": "cert_tls",
+          "control": "Version TLS",
+          "message": "Versions obsolètes acceptées : TLS 1.1",
+          "lost": 6,
+          "severity": "haute",
+          "recommendation": "N'autoriser que TLS 1.2 et TLS 1.3."
+        }
+      ],
+      "notes": [],
+      "certificate": {
+        "sujet": "CN=*.badssl.com",
+        "emetteur": "CN=YR2,O=Let's Encrypt,C=US",
+        "expire_le": "2027-03-01",
+        "jours_restants": 70,
+        "pas_encore_valide": false,
+        "expire": false,
+        "auto_signe": false,
+        "nom_ok": true,
+        "cle": "RSA 2048",
+        "cle_ok": true,
+        "signature": "sha256",
+        "signature_ok": true
+      },
+      "tls_versions": {
+        "SSLv3": "non testable ici",
+        "TLS 1.0": "refusée par le serveur",
+        "TLS 1.1": "acceptée",
+        "TLS 1.2": "refusée par le serveur",
+        "TLS 1.3": "refusée par le serveur"
+      },
+      "cipher": "ECDHE-RSA-AES256-SHA"
+    }
+  ]
+}
