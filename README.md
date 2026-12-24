@@ -15,7 +15,7 @@
 - auditor/scoring.py : note et lettre ; report.py : rapports
 - scoring.json : barème modifiable
 
-## Choix d'interprétation (à valider)
+## Choix d'interprétation
 - « www.site » et « site » sont considérés comme le même domaine.
 - Versions obsolètes acceptées : -3 points si TLS 1.2/1.3 est aussi disponible, -6 sinon.
 - Une non-correspondance de nom ou une chaîne non reconnue rend le certificat invalide (plafond E).
@@ -25,3 +25,4 @@
 
 Utiliser uniquement sur vos sites ou des sites de test autorisés.
 # Auditeur
+# Projet_Audit_S-curit-_Web
